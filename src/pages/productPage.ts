@@ -3,12 +3,12 @@ import { CommonPage } from "./commonPage";
 import { CommonInterface } from "./commonInterface";
 import { apiBaseUrl, host, port } from "../utils/constants-ultils";
 
-export class Product extends CommonPage implements CommonInterface {
+export class Product extends CommonPage{
     constructor(page:Page) {
         super(page);
     }
 
-    isOnPage(): void {
+    async isOnPage(){
         expect(this.page.getByText('Create a new product')).toBeVisible();
     }
 

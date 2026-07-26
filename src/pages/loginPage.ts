@@ -3,7 +3,7 @@ import { CommonPage } from "./commonPage";
 import { CommonInterface } from "./commonInterface";
 import { adminPassword, adminUsername} from "../utils/constants-ultils";
 
-export class LoginPage extends CommonPage implements CommonInterface{
+export class LoginPage extends CommonPage{
     signInBtn: Locator;
 
     constructor(page: Page){

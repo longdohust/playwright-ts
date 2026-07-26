@@ -3,14 +3,14 @@ import path from "path";
 import { CommonInterface } from "./commonInterface";
 import * as allure from 'allure-js-commons';
 
-export class CommonPage {
+export abstract class CommonPage {
     page: Page;
 
     constructor(page: Page) {
         this.page = page;
     }
 
-    //abstract isOnPage():void;
+    abstract isOnPage():void;
     async inputTextByLabel(label: string, value: string) {
         await allure.step(`Input text "${value}" in field with label "${label}"`, async () => {
             let xpath1= `//label[normalize-space()="${label}"]/following::input[1]`;
