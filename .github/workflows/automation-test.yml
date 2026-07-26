@@ -27,7 +27,7 @@ jobs:
       - name: Run application
         run: docker compose up -d
       - name: Create test account
-        run: npm run user:create -- --email "long@gmail.com" --password "1234567890" --name "Long"
+        run: docker compose exec -T app npm run user:create -- --email "long@gmail.com" --password "1234567890" --name "Long"
       - name: Install playwright
         run: npx playwright install --with-deps
       - name: Run test
