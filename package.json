@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test:local": "npx playwright test tests/coupon/coupon.spec.ts",
-    "test:ci": "set TEST_ENV=ci&npx playwright test tests/coupon/coupon.spec.ts",
+    "test:ci": "set TEST_ENV=ci&npx playwright test",
     "allure:single:report": "npx allure awesome --single-file allure-results"
   },
   "keywords": [],
