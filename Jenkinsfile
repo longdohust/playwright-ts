@@ -4,7 +4,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_HUB = credentials('docker-hub')
+        DOCKER_HUB = credentials('docker_hub')
     }
 
     stages {
