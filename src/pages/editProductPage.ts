@@ -13,5 +13,10 @@ export class EditProductPage extends CommonPage{
         return splitted[splitted.length - 1];
     }
 
+    async isOnPage(){
+        
+    }
+    
+
    
 }

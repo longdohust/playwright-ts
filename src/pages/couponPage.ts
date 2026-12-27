@@ -3,7 +3,7 @@ import { CommonPage } from "./commonPage";
 import { CommonInterface } from "./commonInterface";
 import * as allure from 'allure-js-commons';
 
-export class CouponPage extends CommonPage implements CommonInterface{
+export class CouponPage extends CommonPage{
     constructor(page: Page) {
         super(page);
     }

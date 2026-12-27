@@ -3,7 +3,7 @@ import { CommonPage } from "./commonPage";
 import { CommonInterface } from "./commonInterface";
 import { apiBaseUrl } from "../utils/constants-ultils";
 
-export class NewProductPage extends CommonPage implements CommonInterface{
+export class NewProductPage extends CommonPage{
 
     constructor(page: Page){
         super(page);
