@@ -3,17 +3,26 @@ pipeline {
         label 'local'
     }
 
-    environment {
-        DOCKER_HUB = credentials('docker_hub')
-    }
-
     stages {
         stage('Docker Login') {
             steps {
-                bat '''
-                    @echo off
-                    echo %DOCKER_HUB_PSW% | docker login -u %DOCKER_HUB_USR% --password-stdin
-                '''
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'docker-hub',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_TOKEN'
+                    )
+                ]) {
+                    powershell '''
+                        $ErrorActionPreference = 'Stop'
+                        $env:DOCKER_TOKEN |
+                            docker login --username $env:DOCKER_USER --password-stdin
+
+                        if ($LASTEXITCODE -ne 0) {
+                            throw "Docker login failed"
+                        }
+                    '''
+                }
             }
         }
     }
