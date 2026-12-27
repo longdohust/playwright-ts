@@ -1,9 +1,20 @@
-pipeline: {
-    agent: label 'local'
-    environment {
-        DOCKER_HUB = credentials{'docker-hub'}
+pipeline {
+    agent {
+        label 'local'
     }
-    step {
-        bat 'docker login -u ${DOCKER_HUB_USR} -p ${DOCKER_HUB_PSW}'
+
+    environment {
+        DOCKER_HUB = credentials('docker-hub')
+    }
+
+    stages {
+        stage('Docker Login') {
+            steps {
+                bat '''
+                    @echo off
+                    echo %DOCKER_HUB_PSW% | docker login -u %DOCKER_HUB_USR% --password-stdin
+                '''
+            }
+        }
     }
 }
