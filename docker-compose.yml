@@ -36,14 +36,14 @@ services:
   test:
     image: longdohust/playwright-test-evershop:0.1.0
     environment:
-      TEST_ENV: ci
+      TEST_ENV: ${TEST_ENV}
     volumes:
       - ./allure-results:/app/allure-results
     depends_on:
       - app
     networks:
       - myevershop
-    entrypoint: ["npm", "run", "test:ci"]
+    entrypoint: ["npm", "run", "test:${TEST_ENV}"]
 
 networks:
   myevershop:
