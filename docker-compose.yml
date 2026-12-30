@@ -39,7 +39,6 @@ services:
       TEST_ENV: ci
     volumes:
       - ./allure-results:/app/allure-results
-      - ./allure-report:/app/allure-report
     depends_on:
       - app
     networks:
